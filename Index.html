@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Suaybaguio Little Family</title>
+<meta name="description" content="Suaybaguio Little Family — Together, even far apart. Singapore & Philippines."/>
+<style>
+:root{--rose:#7A2E3A;--ink:#2B1A1A;--cream:#FFF8F3;--line:#E8D5D0}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--cream);color:var(--ink)}
+header{background:var(--rose);color:#fff;padding:18px 16px;position:sticky;top:0} header h1{margin:0;font-size:22px} header p{margin:4px 0 0;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:16px} .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+h2{margin:0 0 8px;color:var(--rose)} label{font-weight:700;display:block;margin:12px 0 4px} input,textarea,select{width:100%;padding:12px;border:1.5px solid #D9C2BC;border-radius:10px;font-size:16px;background:#fff;color:#2B1A1A}
+button{background:var(--rose);color:#fff;border:0;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer;margin-top:10px} button.ghost{background:#fff;color:var(--rose);border:2px solid var(--rose)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:640px){.grid{grid-template-columns:1fr}}
+.note{background:#FFF3CD;border:1px solid #E6C87A;border-radius:12px;padding:12px;margin:12px 0;color:#2B1A1A}
+.pill{display:inline-block;background:#fff;color:var(--rose);border-radius:999px;padding:4px 10px;font-weight:800;font-size:12px}
+.item{border-top:1px solid #eee;padding:10px 0} .item b{color:#2B1A1A} small{color:#5A3A3A}
+</style></head>
+<body><header><h1>Suaybaguio Little Family 🤍</h1><p>Together, even far apart — Singapore &amp; Philippines</p><span class="pill">GitHub Pages version • Saves on this device</span></header>
+<div class="wrap">
+<div class="card"><h2>Our Days</h2><p><b>Sep 27, 2017</b> — Our first official boyfriend girlfriend<br><b>Aug 1, 2018</b> — The Day Zach Was Born — My favorite moment of being a mom<br><b>Jan 20, 2022</b> — We finally got married</p><p>Monthsary every 27th • Wedding Anniversary Jan 20 • Zach's birthday Aug 1</p></div>
+<div class="card"><h2>What He Left For You</h2><p>When you open this GitHub version, this is where the latest message, post-it and check-in appear. This static copy saves on this device. For live shared sync between you and Joey, keep using your main shared app link.</p></div>
+<div class="card"><h2>📌 Our Bulletin Board</h2><label>Pin a reminder</label><textarea id="boardText" placeholder="e.g. Remind Joey to pay Pro Ed • Zach needs new shoes • Monthsary on the 27th"></textarea>
+<label>For</label><select id="boardFor"><option>Ivy</option><option>Joey</option><option>Both</option><option>Zach</option></select>
+<button onclick="addItem('board')">Pin to Bulletin Board</button><div id="boardList"></div></div>
+<div class="card"><h2>💌 Messages</h2><textarea id="msgText" placeholder="Write a message for the other person…"></textarea><button onclick="addItem('msg')">Send Message</button><div id="msgList"></div></div>
+<div class="grid"><div class="card"><h2>Joey's Pro Ed Tuition</h2><p>For Joey's learning — we support each other, one payment at a time.</p><label>Amount (PHP)</label><input id="proed" type="number" placeholder="0"><button onclick="addItem('proed')">Add Pro Ed Payment</button><div id="proedList"></div></div>
+<div class="card"><h2>Zach's School Needs</h2><p>For Zach, with love — one school need at a time.</p><label>School need</label><input id="zach" placeholder="e.g. Notebook, Uniform, Shoes"><button onclick="addItem('zach')">Add School Need</button><div id="zachList"></div></div></div>
+<div class="card"><h2>Health Log</h2><textarea id="healthText" placeholder="e.g. Zach — fever, medicine, doctor visit…"></textarea><button onclick="addItem('health')">Add Health Entry</button><div id="healthList"></div></div>
+<div class="note"><b>Important:</b> GitHub Pages is static hosting. This copy saves on the device that opens it. Your main Suaybaguio app (with its own database) is still the one that syncs live between Singapore and Philippines. Use GitHub Pages as your pretty free address that links to / opens your main app.</div>
+<div class="card"><h2>Open the live shared app</h2><p>Replace the link below with your main app link after you publish this.</p><p><a id="liveLink" href="#" style="font-weight:800;color:#7A2E3A">Open live Suaybaguio Little Family app →</a></p></div>
+</div><script>
+const keys={board:'suay_board',msg:'suay_msg',proed:'suay_proed',zach:'suay_zach',health:'suay_health'};
+function load(k){try{return JSON.parse(localStorage.getItem(keys[k])||'[]')}catch(e){return[]}}
+function save(k,v){localStorage.setItem(keys[k],JSON.stringify(v))}
+function render(){for(const k of Object.keys(keys)){const el=document.getElementById(k==='board'?'boardList':k==='msg'?'msgList':k==='proed'?'proedList':k==='zach'?'zachList':'healthList'); if(!el) continue; const arr=load(k); el.innerHTML=arr.length?arr.map((x,i)=>`<div class="item"><b>${x.text}</b><br><small>${x.for||''} • ${x.when}</small></div>`).join(''):'<p><small>No entries yet.</small></p>'}}
+function addItem(k){const map={board:'boardText',msg:'msgText',proed:'proed',zach:'zach',health:'healthText'}; const inp=document.getElementById(map[k]); const txt=(inp.value||'').trim(); if(!txt){alert('Write something first 🤍');return} const forVal=document.getElementById('boardFor')?.value||''; const arr=load(k); arr.unshift({text:txt,for:k==='board'?forVal:'',when:new Date().toLocaleString()}); save(k,arr); inp.value=''; render(); alert('Saved on this device 🤍')}
+render();
+</script></body></html>
